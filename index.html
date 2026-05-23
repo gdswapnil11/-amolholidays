@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>amolholidays — Tour Planner & Travel Services</title>
+  <meta name="description" content="amolholidays offers tour planning, domestic and international holiday packages, custom itineraries, visa guidance and end-to-end travel support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+      --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+      --color-bg: #f7f6f2;
+      --color-surface: #fbfaf7;
+      --color-surface-2: #f2efe8;
+      --color-surface-offset: #ebe7de;
+      --color-border: #d8d1c5;
+      --color-divider: #e2ddd4;
+      --color-text: #211d18;
+      --color-text-muted: #6f6a61;
+      --color-text-faint: #9c9589;
+      --color-text-inverse: #fffdfa;
+      --color-primary: #0b6b6f;
+      --color-primary-hover: #074d50;
+      --color-accent: #d68b29;
+      --color-accent-soft: #f1ddbf;
+      --shadow-sm: 0 1px 2px rgba(22,18,12,.06);
+      --shadow-md: 0 12px 30px rgba(22,18,12,.09);
+      --radius-sm: .5rem;
+      --radius-md: .9rem;
+      --radius-lg: 1.25rem;
+      --radius-xl: 1.75rem;
+      --content: 1180px;
+      --font-body: 'Satoshi', system-ui, sans-serif;
+      --font-display: 'Clash Display', 'Satoshi', system-ui, sans-serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #151412;
+      --color-surface: #1c1a17;
+      --color-surface-2: #24211d;
+      --color-surface-offset: #2a2621;
+      --color-border: #3d3932;
+      --color-divider: #302d28;
+      --color-text: #efe9df;
+      --color-text-muted: #b7afa3;
+      --color-text-faint: #8a8378;
+      --color-text-inverse: #14120f;
+      --color-primary: #67aeb0;
+      --color-primary-hover: #8bc6c8;
+      --color-accent: #ebb15f;
+      --color-accent-soft: #413427;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.2);
+      --shadow-md: 0 12px 30px rgba(0,0,0,.28);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+    body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text)}
+    img,svg{display:block;max-width:100%;height:auto}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit;color:inherit}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .container{width:min(calc(100% - 2rem),var(--content));margin-inline:auto}
+    .skip-link{position:absolute;left:-999px;top:1rem;background:var(--color-primary);color:var(--color-text-inverse);padding:.7rem 1rem;border-radius:var(--radius-sm);z-index:1000}
+    .skip-link:focus{left:1rem}
+    .site-header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);background:color-mix(in srgb, var(--color-bg) 82%, transparent);border-bottom:1px solid var(--color-divider)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) 0}
+    .brand{display:flex;align-items:center;gap:.85rem;font-weight:700}
+    .brand-mark{width:44px;height:44px;padding:.45rem;border-radius:14px;background:linear-gradient(135deg,var(--color-primary),color-mix(in srgb, var(--color-primary) 55%, white));color:var(--color-text-inverse);box-shadow:var(--shadow-sm)}
+    .brand-word{display:flex;flex-direction:column;line-height:1}
+    .brand-word strong{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.01em}
+    .brand-word span{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:.2rem}
+    .nav-links{display:flex;gap:var(--space-5);align-items:center}
+    .nav-links a{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .nav-actions{display:flex;align-items:center;gap:.75rem}
+    .theme-toggle,.menu-toggle{width:44px;height:44px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface);display:grid;place-items:center;cursor:pointer}
+    .menu-toggle{display:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:46px;padding:.85rem 1.15rem;border-radius:999px;font-size:var(--text-sm);font-weight:700;border:1px solid transparent;transition:.2s ease}
+    .btn-primary{background:var(--color-primary);color:var(--color-text-inverse)}
+    .btn-primary:hover{background:var(--color-primary-hover)}
+    .btn-secondary{background:var(--color-surface);border-color:var(--color-border)}
+    .btn-whatsapp{background:#25D366;color:#062b14}
+    .btn-whatsapp:hover{background:#1fb95a}
+    .hero{padding:clamp(3rem,8vw,7rem) 0 var(--space-16)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-10);align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .8rem;border-radius:999px;background:var(--color-accent-soft);color:var(--color-text);font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+    .hero h1{font-family:var(--font-display);font-size:var(--text-3xl);line-height:.97;max-width:11ch;margin:var(--space-5) 0 var(--space-4)}
+    .hero p{max-width:62ch;color:var(--color-text-muted)}
+    .hero-actions,.quick-points{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+    .quick-points span{padding:.55rem .85rem;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface);font-size:var(--text-sm)}
+    .hero-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md)}
+    .hero-visual{aspect-ratio:4/3;background:linear-gradient(160deg, rgba(11,107,111,.22), rgba(214,139,41,.22)), url('assets/package-sunset.jpg') center/cover}
+    .hero-panel{padding:var(--space-6)}
+    .hero-panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+    .mini-card{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid var(--color-divider)}
+    .mini-card strong{display:block;font-size:var(--text-lg);font-family:var(--font-display)}
+    section{padding:clamp(3rem,7vw,6rem) 0}
+    .section-head{display:flex;justify-content:space-between;gap:var(--space-6);align-items:end;margin-bottom:var(--space-8)}
+    .section-head h2{font-family:var(--font-display);font-size:var(--text-2xl);max-width:10ch}
+    .section-head p{max-width:56ch;color:var(--color-text-muted)}
+    .services-grid,.packages-grid,.reasons-grid,.testimonial-grid{display:grid;gap:var(--space-5)}
+    .services-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .packages-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .reasons-grid{grid-template-columns:1.1fr .9fr}
+    .testimonial-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-sm)}
+    .icon-badge{width:3rem;height:3rem;border-radius:1rem;background:var(--color-surface-2);display:grid;place-items:center;color:var(--color-primary);margin-bottom:var(--space-4)}
+    .card h3{font-size:var(--text-lg);margin-bottom:.55rem}
+    .card p,.card li,.muted{color:var(--color-text-muted)}
+    .destinations{display:flex;flex-wrap:wrap;gap:.85rem}
+    .destinations span{padding:.7rem 1rem;border-radius:999px;border:1px solid var(--color-border);background:var(--color-surface);font-size:var(--text-sm)}
+    .package-card{overflow:hidden;padding:0}
+    .package-media{aspect-ratio:16/10;background-size:cover;background-position:center}
+    .package-content{padding:var(--space-5)}
+    .package-meta{display:flex;justify-content:space-between;gap:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted);margin:var(--space-3) 0}
+    .planner{display:grid;grid-template-columns:.95fr 1.05fr;gap:var(--space-6);align-items:start}
+    .planner-form{display:grid;gap:var(--space-4)}
+    .field{display:grid;gap:.5rem}
+    .field label{font-size:var(--text-sm);font-weight:700}
+    .field input,.field select,.field textarea{width:100%;padding:.95rem 1rem;border:1px solid var(--color-border);border-radius:1rem;background:var(--color-surface-2)}
+    .field textarea{min-height:132px;resize:vertical}
+    .steps{display:grid;gap:var(--space-4)}
+    .step{display:flex;gap:var(--space-4);padding:var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
+    .step-num{width:2.4rem;height:2.4rem;border-radius:999px;display:grid;place-items:center;background:var(--color-accent-soft);font-weight:700}
+    .cta{border-radius:calc(var(--radius-xl) + .25rem);padding:var(--space-10);background:linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 88%, black), color-mix(in srgb, var(--color-primary) 50%, var(--color-accent)));color:var(--color-text-inverse);display:grid;grid-template-columns:1fr auto;gap:var(--space-6);align-items:center}
+    .cta p{color:rgba(255,255,255,.82);max-width:56ch}
+    footer{padding:var(--space-10) 0 var(--space-8)}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:var(--space-6);padding-top:var(--space-8);border-top:1px solid var(--color-divider)}
+    .footer-links{display:grid;gap:.7rem;color:var(--color-text-muted);font-size:var(--text-sm)}
+    .notice{margin-top:var(--space-6);font-size:var(--text-xs);color:var(--color-text-faint)}
+    .whatsapp-float{position:fixed;right:1rem;bottom:1rem;z-index:120;display:inline-flex;align-items:center;gap:.65rem;padding:.9rem 1rem;border-radius:999px;background:#25D366;color:#062b14;box-shadow:0 16px 34px rgba(37,211,102,.35);font-size:var(--text-sm);font-weight:700;border:1px solid rgba(0,0,0,.06)}
+    .whatsapp-float:hover{background:#1fb95a}
+    .whatsapp-float svg{flex:none}
+    @media (max-width:640px){.whatsapp-float{right:.75rem;bottom:.75rem;padding:.85rem}.whatsapp-float span{display:none}}
+    @media (max-width: 980px){
+      .hero-grid,.planner,.reasons-grid,.cta,.footer-grid,.services-grid,.packages-grid,.testimonial-grid{grid-template-columns:1fr}
+      .nav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:flex-start;padding:1rem;background:var(--color-surface);border-bottom:1px solid var(--color-border)}
+      .nav-links.show{display:flex}
+      .menu-toggle{display:grid}
+      .nav .btn-primary{display:none}
+      .section-head{align-items:start;flex-direction:column}
+    }
+    @media (max-width: 640px){
+      .hero h1{max-width:100%}
+      .hero-panel-grid{grid-template-columns:1fr}
+      .cta{padding:var(--space-8)}
+      .container{width:min(calc(100% - 1.25rem),var(--content))}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="amolholidays home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 44C19 41 25 34 31 18C35 30 44 41 54 46" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 48H48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="46" cy="18" r="5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-word"><strong>amolholidays</strong><span>Tour planner & services</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#planner">Planner</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <a class="btn btn-primary" href="#planner">Plan your trip</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Trusted holiday planning</span>
+          <h1>Trips that feel effortless from idea to return flight.</h1>
+          <p>amolholidays is a modern travel planning website for domestic escapes, international holidays, group departures and custom itineraries. The layout takes cues from destination-first travel sites, while adding a cleaner brand identity, strong calls to action and a dedicated planning form for leads.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#planner">Get custom itinerary</a>
+            <a class="btn btn-secondary" href="#packages">Browse packages</a>
+          </div>
+          <div class="quick-points" aria-label="Highlights">
+            <span>Flights, hotels and transfers</span>
+            <span>Train, bus and cab booking</span>
+            <span>Travel insurance and planning</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-visual" role="img" aria-label="Scenic holiday destination"></div>
+          <div class="hero-panel">
+            <div class="hero-panel-grid">
+              <div class="mini-card"><strong>Flights</strong><span class="muted">Air ticket support for domestic and international trips</span></div>
+              <div class="mini-card"><strong>Hotels</strong><span class="muted">Stay booking for budget, standard and luxury plans</span></div>
+              <div class="mini-card"><strong>Cab & coach</strong><span class="muted">Private cab and coach rental for local movement</span></div>
+              <div class="mini-card"><strong>Insurance</strong><span class="muted">Travel insurance and trip protection guidance</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Services</span>
+            <h2>Travel services built around booking and support.</h2>
+          </div>
+          <p>The verified business profile lists flights, hotels, private cab, train ticketing, travel insurance, tour operator services and bus ticketing as core offerings.</p>
+        </div>
+        <div class="services-grid">
+          <article class="card">
+            <div class="icon-badge">✈</div>
+            <h3>Flight booking</h3>
+            <p>Book domestic and international air tickets with route options, date support and fare comparisons.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">🏨</div>
+            <h3>Hotel booking</h3>
+            <p>Arrange stays across budget, standard and luxury categories for short trips or long holidays.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">🚗</div>
+            <h3>Private cab and coach rental</h3>
+            <p>Coordinate local transfers, airport pickup, sightseeing transport and group vehicle requirements.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">🛡</div>
+            <h3>Travel insurance and ticketing</h3>
+            <p>Support with travel insurance, train ticketing and bus ticketing for complete trip planning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Featured packages</span>
+            <h2>Sample journeys designed to convert browsing into inquiries.</h2>
+          </div>
+          <p>The source website lists international packages such as Eastern Europe, Vietnam, Spain, Dubai and Korea, alongside domestic tours like Karnataka, Kashmir, Uttarakhand, Rajasthan and Ladakh.</p>
+        </div>
+        <div class="packages-grid">
+          <article class="card package-card">
+            <div class="package-media" style="background-image:url('assets/package-mountains.jpg')"></div>
+            <div class="package-content">
+              <span class="eyebrow">International</span>
+              <h3>Eastern Europe highlights</h3>
+              <div class="package-meta"><span>6 Days</span><span>Prague · Munich · Salzburg</span></div>
+              <p>Ideal for first-time Europe travelers who want a compact, scenic route with city walking, day trips and easy transport coordination.</p>
+            </div>
+          </article>
+          <article class="card package-card">
+            <div class="package-media" style="background-image:url('assets/package-adventure.jpg')"></div>
+            <div class="package-content">
+              <span class="eyebrow">International</span>
+              <h3>Leisurely Vietnam</h3>
+              <div class="package-meta"><span>13 Days</span><span>Hanoi · Halong · Hue · Hoian</span></div>
+              <p>A culture-and-coast itinerary that balances cities, boat stays and relaxed sightseeing for couples and families.</p>
+            </div>
+          </article>
+          <article class="card package-card">
+            <div class="package-media" style="background-image:url('assets/hero-beach.jpg')"></div>
+            <div class="package-content">
+              <span class="eyebrow">Domestic</span>
+              <h3>Heaven on Earth — Kashmir</h3>
+              <div class="package-meta"><span>6 Days</span><span>Srinagar · Gulmarg · Pahalgam</span></div>
+              <p>One of the strongest domestic holiday themes for honeymooners, families and photography-focused groups.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="destinations">
+      <div class="container reasons-grid">
+        <div>
+          <div class="section-head" style="margin-bottom:1.5rem">
+            <div>
+              <span class="eyebrow">Destinations</span>
+              <h2>Popular routes across India and abroad.</h2>
+            </div>
+          </div>
+          <div class="destinations">
+            <span>Europe</span><span>Dubai</span><span>Vietnam</span><span>Thailand</span><span>Malaysia</span><span>Singapore</span><span>Kerala</span><span>Kashmir</span><span>Ladakh</span><span>Rajasthan</span><span>Andaman</span><span>Uttarakhand</span><span>Goa</span><span>Bhutan</span><span>Nepal</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Why choose us</span>
+          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin:1rem 0 .75rem">A cleaner lead-first travel website.</h3>
+          <p>This build keeps the destination-heavy appeal of the reference site, but improves readability, section hierarchy, mobile usability and inquiry capture.</p>
+          <div class="steps" style="margin-top:1.25rem">
+            <div class="step"><div class="step-num">1</div><div><strong>Discover</strong><p class="muted">Visitors explore curated destinations and package styles quickly.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div><strong>Plan</strong><p class="muted">An inquiry form captures dates, trip type and traveler count.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div><strong>Convert</strong><p class="muted">Call, WhatsApp and callback flows can be connected next.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Testimonials</span>
+            <h2>Trust signals for family and group bookings.</h2>
+          </div>
+          <p>Travel websites convert better when real experiences appear near package discovery and inquiry sections, especially for high-value tour bookings.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="card"><p>“Our Kashmir trip was planned around our family schedule, and everything from hotel check-in to local transport felt smooth.”</p><strong style="display:block;margin-top:1rem">Jayant & family</strong></article>
+          <article class="card"><p>“We wanted Europe without the stress of figuring out every transfer. The itinerary was compact, realistic and easy to follow.”</p><strong style="display:block;margin-top:1rem">Swapnil & Diksha</strong></article>
+          <article class="card"><p>“The best part was practical support before the trip, especially documentation guidance and clear daily planning.”</p><strong style="display:block;margin-top:1rem">Corporate group lead</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner">
+      <div class="container planner">
+        <div>
+          <span class="eyebrow">Trip planner</span>
+          <h2 style="font-family:var(--font-display);font-size:var(--text-2xl);margin:1rem 0">Turn visitors into qualified travel inquiries.</h2>
+          <p class="muted">A strong tour planner website should not only list destinations. It should collect the travel brief clearly, then guide the visitor toward a callback, WhatsApp chat or package recommendation.</p>
+          <div class="steps" style="margin-top:1.5rem">
+            <div class="step"><div class="step-num">A</div><div><strong>Trip type</strong><p class="muted">Honeymoon, family holiday, group tour, corporate retreat or weekend getaway.</p></div></div>
+            <div class="step"><div class="step-num">B</div><div><strong>Budget and dates</strong><p class="muted">Capture travel window, duration and rough spend to tailor options faster.</p></div></div>
+            <div class="step"><div class="step-num">C</div><div><strong>Preferred destinations</strong><p class="muted">Help undecided travelers with suggestions if they only know the mood, not the place.</p></div></div>
+          </div>
+        </div>
+        <form class="card planner-form" id="plannerForm">
+          <div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" placeholder="+91"></div>
+          <div class="field"><label for="destination">Destination interest</label><select id="destination"><option>Choose destination</option><option>Domestic holiday</option><option>International holiday</option><option>Custom multi-city trip</option><option>Cruise or luxury tour</option></select></div>
+          <div class="field"><label for="travelers">Travelers</label><input id="travelers" type="text" placeholder="2 adults, 1 child"></div>
+          <div class="field"><label for="message">Trip details</label><textarea id="message" placeholder="Dates, preferred places, budget range, special requests"></textarea></div>
+          <button class="btn btn-primary" type="submit">Request itinerary</button>
+          <p id="formStatus" class="muted" aria-live="polite">Share your requirement and your team can respond with a package or custom plan.</p>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:.75rem">Ready to launch amolholidays online?</h2>
+            <p>This homepage is already usable as a branded brochure site. The next practical additions would be WhatsApp integration, package detail pages, admin-managed leads and a gallery for destination campaigns.</p>
+          </div>
+          <a class="btn btn-secondary" style="background:white;color:#111827;border-color:transparent" href="https://wa.me/919822369995?text=Hello%20amolholidays%2C%20I%20need%20help%20with%20a%20holiday%20package." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:1rem">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 44C19 41 25 34 31 18C35 30 44 41 54 46" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 48H48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="46" cy="18" r="5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-word"><strong>amolholidays</strong><span>Tour planner & services</span></span>
+        </div>
+        <p class="muted">Designed as a travel website concept inspired by destination-led holiday platforms, with a cleaner structure for lead generation and mobile browsing.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:.9rem">Site map</h3>
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#packages">Packages</a>
+          <a href="#planner">Trip planner</a>
+          <a href="#destinations">Destinations</a>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:.9rem">Contact block</h3>
+        <div class="footer-links">
+          <span>Phone: +91 9822369995</span>
+          <span>Email: amolholidays128@gmail.com</span>
+          <span>Office: Maharashtra, India</span>
+          <a href="https://wa.me/919822369995?text=Hello%20amolholidays%2C%20I%20am%20interested%20in%20your%20tour%20services." target="_blank" rel="noopener noreferrer">Open WhatsApp chat</a>
+        </div>
+      </div>
+    </div>
+    <div class="container notice">© 2026 amolholidays. Crafted for tour planning, holiday discovery and inquiry capture.</div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/919822369995?text=Hello%20amolholidays%2C%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.53 0 .18 5.35.18 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.82 11.82 0 0 0 5.74 1.47h.01c6.54 0 11.89-5.35 11.89-11.9 0-3.17-1.23-6.15-3.45-8.43ZM12.08 21.8h-.01a9.82 9.82 0 0 1-5-1.37l-.36-.21-3.76.99 1-3.67-.24-.38a9.83 9.83 0 0 1-1.52-5.26c0-5.43 4.42-9.85 9.87-9.85 2.63 0 5.1 1.02 6.95 2.88a9.78 9.78 0 0 1 2.89 6.97c0 5.43-4.43 9.85-9.88 9.85Zm5.41-7.37c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.08-.3-.15-1.26-.46-2.41-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.91-2.22-.24-.57-.49-.49-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.09 3.19 5.07 4.47.71.3 1.26.48 1.7.61.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    (function(){
+      const root=document.documentElement;
+      const toggle=document.querySelector('[data-theme-toggle]');
+      let theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      root.setAttribute('data-theme',theme);
+      const setIcon=()=>{toggle.innerHTML=theme==='dark'
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      };
+      setIcon();
+      toggle.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';root.setAttribute('data-theme',theme);setIcon();});
+      const menuToggle=document.getElementById('menuToggle');
+      const navLinks=document.getElementById('navLinks');
+      menuToggle.addEventListener('click',()=>navLinks.classList.toggle('show'));
+      navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('show')));
+      const plannerForm=document.getElementById('plannerForm');
+      const formStatus=document.getElementById('formStatus');
+      plannerForm.addEventListener('submit',(event)=>{
+        event.preventDefault();
+        const name=document.getElementById('name').value.trim() || 'Not provided';
+        const phone=document.getElementById('phone').value.trim() || 'Not provided';
+        const destination=document.getElementById('destination').value.trim() || 'Not provided';
+        const travelers=document.getElementById('travelers').value.trim() || 'Not provided';
+        const message=document.getElementById('message').value.trim() || 'No extra details';
+        const subject=encodeURIComponent('New trip enquiry from amolholidays website');
+        const body=encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nDestination interest: ${destination}\nTravelers: ${travelers}\n\nTrip details:\n${message}`);
+        window.location.href=`mailto:amolholidays128@gmail.com?subject=${subject}&body=${body}`;
+        formStatus.textContent='Your email app is opening with the enquiry details addressed to amolholidays128@gmail.com.';
+      });
+    })();
+  </script>
+</body>
+</html>
